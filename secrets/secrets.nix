@@ -38,4 +38,5 @@ mkSecrets frost [
   "floppy.env.age"
   "immich-oauth-secret.age"
   "moneymatter.env.age"
+  "oxicloud.env.age"
 ]

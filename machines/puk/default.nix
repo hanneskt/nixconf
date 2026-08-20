@@ -62,6 +62,7 @@
     sure.enable = true;
     floppy.enable = true;
     immich.enable = true;
+    oxicloud.enable = true;
   };
   environment.systemPackages = [ pkgs.bcachefs-tools ];
 
@@ -69,6 +70,7 @@
     80
     443
     config.hannes.services.immich.port
+    config.hannes.services.oxicloud.port
   ];
 
   security.sudo.wheelNeedsPassword = false;

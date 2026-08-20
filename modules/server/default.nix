@@ -11,6 +11,7 @@
     ./mealie.nix
     ./moneymatter.nix
     ./n8n.nix
+    ./oxicloud.nix
     ./paperless.nix
     ./pocket-id.nix
     ./reverse-proxy.nix

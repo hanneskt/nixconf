@@ -64,9 +64,33 @@
     immich.enable = true;
     oxicloud.enable = true;
   };
+
+  services.adguardhome = {
+    enable = true;
+    openFirewall = false;
+    host = "127.0.0.1";
+    port = 3000;
+
+    settings = {
+      querylog.dir_path = "/run/AdGuardHome";
+      statistics.dir_path = "/run/AdGuardHome";
+    };
+  };
+
+  services.caddy = {
+    enable = true;
+    openFirewall = true;
+    virtualHosts."dns.puk.local" = {
+      extraConfig = ''
+        reverse_proxy localhost:3000
+      '';
+    };
+  };
+
   environment.systemPackages = [ pkgs.bcachefs-tools ];
 
   networking.firewall.allowedTCPPorts = [
+    53
     80
     443
     config.hannes.services.immich.port

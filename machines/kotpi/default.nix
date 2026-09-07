@@ -74,28 +74,6 @@
     };
   };
 
-  services.adguardhome = {
-    enable = true;
-    openFirewall = false;
-    host = "127.0.0.1";
-    port = 3000;
-
-    settings = {
-      querylog.dir_path = "/run/AdGuardHome";
-      statistics.dir_path = "/run/AdGuardHome";
-    };
-  };
-
-  services.caddy = {
-    enable = true;
-    openFirewall = true;
-    virtualHosts."dns.kotpi.local" = {
-      extraConfig = ''
-        reverse_proxy localhost:3000
-      '';
-    };
-  };
-
   services.mosquitto = {
     enable = true;
     listeners = [

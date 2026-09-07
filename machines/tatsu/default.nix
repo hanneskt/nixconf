@@ -81,6 +81,7 @@
   };
 
   services = {
+    udev.packages = with pkgs; [ platformio-core.udev ];
     tailscale.enable = true;
     printing.enable = true;
     avahi = {

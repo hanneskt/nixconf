@@ -41,6 +41,10 @@
         root /var/www/gallery
         file_server
       '';
+
+      "kot.klinckaert.be".extraConfig = ''
+        reverse_proxy homeassistant:80
+      '';
     };
   };
 

@@ -64,7 +64,6 @@
     gnumake
     wakatime-cli
     github-desktop
-    claude-code
 
     # nix language servers
     nil

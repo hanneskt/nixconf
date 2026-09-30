@@ -33,6 +33,7 @@
     nautilus
     libqalculate
     loupe
+    thunderbird
 
     # cli
     # yazi
@@ -52,7 +53,7 @@
     htop
     nh
 
-    vscode.fhs
+    # vscode.fhs
     zed-editor
     pika-backup
 
@@ -63,7 +64,6 @@
     gcc
     gnumake
     wakatime-cli
-    github-desktop
 
     # nix language servers
     nil

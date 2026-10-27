@@ -34,6 +34,7 @@
     libqalculate
     loupe
     thunderbird
+    file-roller
 
     # cli
     # yazi
@@ -52,6 +53,9 @@
     gdb
     htop
     nh
+    zip
+    unzip
+    file
 
     # vscode.fhs
     zed-editor

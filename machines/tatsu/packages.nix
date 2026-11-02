@@ -30,7 +30,7 @@
     # obsidian
     # logseq
     wireshark
-    nautilus
+    kdePackages.dolphin
     libqalculate
     loupe
     thunderbird

@@ -77,7 +77,7 @@ in
     };
 
     virtualisation.oci-containers.containers.wings = {
-      image = "ghcr.io/pelican-dev/wings:latest";
+      image = "ghcr.io/pelican/wings:latest";
       ports = [
         "127.0.0.1:9000:8080"
         "0.0.0.0:2022:2022"

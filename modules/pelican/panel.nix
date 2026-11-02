@@ -43,7 +43,7 @@ in
 
     virtualisation.oci-containers.backend = "docker";
     virtualisation.oci-containers.containers.pelican-panel = {
-      image = "ghcr.io/pelican-dev/panel:latest";
+      image = "ghcr.io/pelican/panel:latest";
       ports = [ "127.0.0.1:8000:80" ];
       extraOptions = [ "--add-host=host.docker.internal:host-gateway" ];
       environment = {

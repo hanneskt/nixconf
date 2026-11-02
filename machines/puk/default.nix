@@ -33,6 +33,8 @@
     immich.enable = true;
   };
 
+  networking.firewall.allowedTCPPorts = [ config.hannes.services.immich.port ];
+
   environment.systemPackages = [ pkgs.bcachefs-tools ];
 
   security.sudo.wheelNeedsPassword = false;

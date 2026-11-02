@@ -57,6 +57,7 @@ in
           autoLaunch = true;
           buttonText = "Login with PocketID";
           roleClaim = "groups";
+          scope = "openid email profile groups";
         };
       };
     };

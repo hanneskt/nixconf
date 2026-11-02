@@ -4,7 +4,7 @@ let
 
   # Machines
   frost = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAVm/ig/PgoetxxWvGgtxXLSFBPDsK9zq322/GLZFiWS";
-  puk = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJwXwQRCvPPqhIXPrrttY4cLmoTRC/66b8LovMeLwU4o";
+  puk = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIPic26Iaa94NOOcSiQo6jl0oYPOomncZEFKB/AdQ83a";
 
   mkSecrets =
     machineKey: secretFiles:

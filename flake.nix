@@ -10,9 +10,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nixos-wsl.url = "github:nix-community/NixOS-WSL";
-    nixos-wsl.inputs.nixpkgs.follows = "nixpkgs";
-
     betalog-src = {
       url = "github:Topvennie/beta-log/d981ad6c2581f1da903aa37534b4b649ca74c3db";
       flake = false;
@@ -25,7 +22,6 @@
       nixpkgs,
       agenix,
       nix-index-database,
-      nixos-wsl,
       ...
     }@inputs:
     let
@@ -38,7 +34,6 @@
             { networking.hostName = hostname; }
             agenix.nixosModules.default
             nix-index-database.nixosModules.default
-            nixos-wsl.nixosModules.default
             ./modules
             ./machines/${hostname}
           ];
@@ -51,5 +46,7 @@
     in
     {
       nixosConfigurations = nixpkgs.lib.genAttrs hosts mkMachine;
+
+      packages.x86_64-linux.iso = self.nixosConfigurations.iso.config.system.build.isoImage;
     };
 }

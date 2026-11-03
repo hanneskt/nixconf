@@ -25,7 +25,6 @@ mkSecrets frost [
   "betalog.env.age"
   "pocket-id.env.age"
   "wakapi.env.age"
-  "tududi.env.age"
   "silverbullet.env.age"
   "vikunja.env.age"
   "homepage.env.age"

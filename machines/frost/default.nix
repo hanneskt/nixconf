@@ -70,10 +70,6 @@
     betalog.enable = true;
   };
 
-  nixpkgs.config.permittedInsecurePackages = [
-    "pnpm-10.29.2"
-  ];
-
   security.sudo.wheelNeedsPassword = false;
 
   system.stateVersion = "26.05";

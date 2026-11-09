@@ -22,18 +22,16 @@ in
       type = types.port;
       default = 21073;
     };
-
-    adminPort = mkOption {
-      type = types.port;
-      default = 21074;
-      description = "admin UI and admin APIs";
-    };
   };
 
   config = mkIf cfg.enable {
     hannes.reverseProxy.services.trailbase = {
       domain = cfg.domain;
       port = cfg.port;
+      blockedPaths = [
+        "/_/admin*"
+        "/api/_admin*"
+      ];
     };
 
     systemd.services.trailbase = {
@@ -51,8 +49,6 @@ in
           "run"
           "--address"
           "0.0.0.0:${toString cfg.port}"
-          "--admin-address"
-          "127.0.0.1:${toString cfg.adminPort}"
         ];
         DynamicUser = true;
         StateDirectory = "trailbase";

@@ -67,7 +67,7 @@
 
     mealie.enable = true;
 
-    betalog.enable = true;
+    betalog.enable = false;
   };
 
   security.sudo.wheelNeedsPassword = false;

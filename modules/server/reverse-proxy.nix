@@ -33,6 +33,12 @@ let
         description = "null = auto: proxy machine or tailscale hostname";
       };
 
+      blockedPaths = mkOption {
+        type = types.listOf types.str;
+        default = [ ];
+        example = [ "/_/admin*" ];
+      };
+
       status = mkOption {
         type = types.bool;
         default = true;
@@ -110,6 +116,10 @@ in
           map (e: {
             name = e.svc.domain;
             value.extraConfig = ''
+              ${optionalString (e.svc.blockedPaths != [ ]) ''
+                @blocked path ${concatStringsSep " " e.svc.blockedPaths}
+                respond @blocked 404
+              ''}
               reverse_proxy ${upstream e}:${toString e.svc.port}
             '';
           }) (filter (e: e.svc.enable) endpoints)

@@ -78,7 +78,30 @@ in
   };
 
   config = mkMerge [
-    { hannes.reverseProxy.endpoints = endpoints; }
+    {
+      hannes.reverseProxy.endpoints = endpoints;
+
+      assertions =
+        let
+          byPort = groupBy (s: toString s.port) (
+            mapAttrsToList (name: svc: {
+              inherit name;
+              inherit (svc) port;
+            }) (filterAttrs (_: svc: svc.enable) cfg.services)
+          );
+          clashes = filterAttrs (_: svcs: length svcs > 1) byPort;
+        in
+        [
+          {
+            assertion = clashes == { };
+            message =
+              "hannes.reverseProxy: duplicate ports on ${config.networking.hostName}: "
+              + concatStringsSep "; " (
+                mapAttrsToList (port: svcs: "${port} (${concatMapStringsSep ", " (s: s.name) svcs})") clashes
+              );
+          }
+        ];
+    }
 
     (mkIf cfg.isProxy {
       services.caddy = {

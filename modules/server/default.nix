@@ -18,6 +18,7 @@
     ./silverbullet.nix
     ./ssh.nix
     ./sure.nix
+    ./trailbase.nix
     ./vikunja.nix
     ./wakapi.nix
   ];

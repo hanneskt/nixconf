@@ -31,6 +31,7 @@
     openssh.enable = true;
     paperless.enable = true;
     immich.enable = true;
+    trailbase.enable = true;
   };
 
   networking.firewall.allowedTCPPorts = [ config.hannes.services.immich.port ];

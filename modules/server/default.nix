@@ -17,6 +17,7 @@
     ./reverse-proxy.nix
     ./silverbullet.nix
     ./ssh.nix
+    ./static.nix
     ./sure.nix
     ./trailbase.nix
     ./vikunja.nix

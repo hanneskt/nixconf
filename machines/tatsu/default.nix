@@ -4,6 +4,7 @@
   imports = [
     ./hardware-configuration.nix
     ./packages.nix
+    ./battery.nix
   ];
   boot = {
     binfmt.emulatedSystems = [ "aarch64-linux" ]; # allow binary emulation for aarch64
@@ -40,6 +41,17 @@
   };
 
   hardware.bluetooth.enable = true;
+  hardware.graphics = {
+    enable = true;
+    extraPackages = with pkgs; [ intel-compute-runtime ];
+  };
+
+  # reload the touchpad after hibernate
+  powerManagement.resumeCommands = ''
+    ${pkgs.kmod}/bin/modprobe -r hid_multitouch i2c_hid_acpi i2c_hid || true
+    ${pkgs.kmod}/bin/modprobe i2c_hid_acpi
+    ${pkgs.kmod}/bin/modprobe hid_multitouch
+  '';
 
   security.sudo.extraConfig = "Defaults insults, pwfeedback";
   users.users.hannes = {

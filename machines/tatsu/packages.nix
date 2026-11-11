@@ -5,7 +5,7 @@
     # display manager tools
     swaylock
     swaybg
-    waybar
+    ironbar
     catppuccin-cursors.mochaLight
     networkmanagerapplet
     brightnessctl
@@ -19,7 +19,6 @@
     rofi
 
     # daemons
-    batsignal
     fnott
 
     # desktop programs
@@ -35,6 +34,7 @@
     loupe
     thunderbird
     file-roller
+    asfa
 
     # cli
     # yazi

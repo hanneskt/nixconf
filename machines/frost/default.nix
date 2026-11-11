@@ -61,6 +61,8 @@
 
     pocket-id.enable = true;
 
+    static.enable = true;
+
     silverbullet.enable = true;
     vikunja.enable = true;
     wakapi.enable = true;

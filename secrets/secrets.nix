@@ -31,11 +31,7 @@ mkSecrets frost [
   "mealie.env.age"
 ]
 // mkSecrets puk [
-  "dawarich.env.age"
   "paperless.env.age"
-  "sure.env.age"
-  "floppy.env.age"
   "immich-oauth-secret.age"
-  "moneymatter.env.age"
   "oxicloud.env.age"
 ]

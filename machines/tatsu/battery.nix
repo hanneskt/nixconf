@@ -28,7 +28,7 @@ let
               yad --fullscreen --undecorated --on-top --sticky \
                 --title "BATTERY CRITICAL" --no-buttons --center \
                 --back="#b00000" --fore="#ffffff" \
-                --text="<span size='60000' weight='bold'>PLUG IN THE CHARGER NOW</span>\n\n<span size='30000'>Battery: $cap% - hibernating at 3%</span>\n\n<span size='15000'>(plug in power to close this window)</span>" \
+                --text="<span size='60000' weight='bold'>PLUG IN THE CHARGER NOW</span>\n\n<span size='30000'>Battery: $cap% - hibernating at 3%</span>\n" \
                 --text-align=center --button="gtk-close:0" &
             fi
           elif [ "$cap" -le 10 ] && [ "$warned10" = 0 ]; then

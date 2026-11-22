@@ -34,7 +34,6 @@
     loupe
     thunderbird
     file-roller
-    asfa
 
     # cli
     # yazi

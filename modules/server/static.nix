@@ -39,7 +39,6 @@ in
     # asfa uses at for auto-expiration
     services.atd = {
       enable = true;
-      allowEveryone = true;
     };
 
     services.caddy.virtualHosts.${cfg.domain}.extraConfig = ''

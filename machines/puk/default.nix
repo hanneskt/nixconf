@@ -1,4 +1,9 @@
-{ pkgs, config, ... }:
+{
+  pkgs,
+  config,
+  lib,
+  ...
+}:
 {
   imports = [
     ./hardware-configuration.nix
@@ -24,6 +29,12 @@
     options = [
       "nofail"
     ];
+  };
+
+  # remove if the serivce is removed uptream, or bcachefs is encrypted
+  systemd.services."unlock-bcachefs-mnt-storage" = {
+    enable = false;
+    requiredBy = lib.mkForce [ ];
   };
 
   nixpkgs.config.allowUnfree = true;

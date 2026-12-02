@@ -33,6 +33,9 @@ in
       port = cfg.port;
     };
 
+    users.users.immich.uid = 998;
+    users.groups.immich.gid = 997;
+
     services.immich = {
       enable = true;
 

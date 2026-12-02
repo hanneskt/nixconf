@@ -6,6 +6,7 @@
     ./immich.nix
     ./kuma.nix
     ./mealie.nix
+    ./oxicloud.nix
     ./paperless.nix
     ./pocket-id.nix
     ./reverse-proxy.nix

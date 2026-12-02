@@ -40,7 +40,8 @@
   nixpkgs.config.allowUnfree = true;
   hannes.services = {
     openssh.enable = true;
-    paperless.enable = true;
+    oxicloud.enable = true;
+    paperless.enable = false;
     immich.enable = true;
     trailbase.enable = true;
   };

@@ -38,8 +38,9 @@ in
     users.users.oxicloud = {
       isSystemUser = true;
       group = "oxicloud";
+      uid = 991;
     };
-    users.groups.oxicloud = { };
+    users.groups.oxicloud.gid = 988;
 
     services.postgresql = {
       enable = true;
@@ -81,6 +82,8 @@ in
         OXICLOUD_OIDC_FRONTEND_URL = "https://${cfg.domain}";
         OXICLOUD_OIDC_PROVIDER_NAME = "PocketID";
         OXICLOUD_OIDC_AUTO_PROVISION = "true";
+        OXICLOUD_OIDC_SCOPES = "openid profile email groups";
+        OXICLOUD_OIDC_ADMIN_GROUPS = "admin";
 
         OXICLOUD_AUTH_METHODS = "oidc";
       };

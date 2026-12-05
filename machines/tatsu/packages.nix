@@ -56,8 +56,7 @@
     unzip
     file
 
-    # vscode.fhs
-    zed-editor
+    gram
     pika-backup
 
     # dev

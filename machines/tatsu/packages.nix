@@ -116,6 +116,5 @@
     font-awesome
     nerd-fonts.fantasque-sans-mono
     atkinson-hyperlegible-mono
-    xits-math
   ];
 }

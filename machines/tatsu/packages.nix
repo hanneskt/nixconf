@@ -56,7 +56,10 @@
     unzip
     file
 
+    # editor
     gram
+    zed-wakatime-ls
+
     pika-backup
 
     # dev

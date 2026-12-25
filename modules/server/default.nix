@@ -1,6 +1,7 @@
 { ... }:
 {
   imports = [
+    ./adguardhome.nix
     ./betalog.nix
     ./gatus.nix
     ./immich.nix

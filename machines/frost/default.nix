@@ -72,6 +72,8 @@
     betalog.enable = false;
   };
 
+  hannes.autoUpgrade.enable = true;
+
   security.sudo.wheelNeedsPassword = false;
 
   system.stateVersion = "26.05";

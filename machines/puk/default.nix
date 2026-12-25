@@ -40,6 +40,7 @@
   nixpkgs.config.allowUnfree = true;
   hannes.services = {
     openssh.enable = true;
+    adguardhome.enable = true;
     oxicloud.enable = true;
     paperless.enable = false;
     immich.enable = true;
@@ -51,6 +52,8 @@
   ];
 
   environment.systemPackages = [ pkgs.bcachefs-tools ];
+
+  hannes.autoUpgrade.enable = true;
 
   security.sudo.wheelNeedsPassword = false;
 

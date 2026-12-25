@@ -32,7 +32,10 @@
       '';
     };
 
-    networkmanager.enable = true;
+    networkmanager = {
+      enable = true;
+      wifi.backend = "iwd";
+    };
     nameservers = [
       "1.1.1.1"
       "8.8.8.8"
@@ -54,6 +57,7 @@
   '';
 
   security.sudo.extraConfig = "Defaults insults, pwfeedback";
+  security.rtkit.enable = true;
   users.users.hannes = {
     extraGroups = [
       "input"

@@ -1,6 +1,39 @@
 { pkgs, ... }:
 {
   documentation.dev.enable = true;
+
+  programs.firefox = {
+    enable = true;
+    policies = {
+      WebsiteFilter.Block = [
+        "*://reddit.com/*"
+        "*://*.reddit.com/*"
+        "*://*.redd.it/*"
+      ];
+
+      DNSOverHTTPS = {
+        Enabled = false;
+        Locked = true;
+      };
+
+      DisableTelemetry = true;
+      DisableFirefoxStudies = true;
+      DontCheckDefaultBrowser = true;
+      NoDefaultBookmarks = true;
+      OfferToSaveLogins = false;
+      UserMessaging = {
+        ExtensionRecommendations = false;
+        FeatureRecommendations = false;
+        SkipOnboarding = true;
+      };
+      FirefoxHome = {
+        SponsoredTopSites = false;
+        SponsoredStories = false;
+        Stories = false;
+      };
+    };
+  };
+
   users.users.hannes.packages = with pkgs; [
     # display manager tools
     swaylock
@@ -23,7 +56,6 @@
 
     # desktop programs
     alacritty
-    firefox
     spotify
     signal-desktop
     # obsidian

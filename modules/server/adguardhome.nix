@@ -15,7 +15,7 @@ in
     port = mkOption {
       type = types.port;
       default = 41583;
-      description = "web UI port (only reachable over tailscale)";
+      description = "webui port";
     };
   };
 
@@ -24,7 +24,6 @@ in
       enable = true;
       host = "0.0.0.0";
       port = cfg.port;
-      # keep changes made in the web UI, nix settings are merged on top
       mutableSettings = true;
 
       settings = {
@@ -33,11 +32,9 @@ in
           port = 53;
           upstream_dns = [
             "https://dns.quad9.net/dns-query"
-            "https://cloudflare-dns.com/dns-query"
           ];
           bootstrap_dns = [
             "9.9.9.9"
-            "1.1.1.1"
           ];
         };
 
@@ -63,7 +60,6 @@ in
       };
     };
 
-    # only reachable over tailscale, nothing is exposed publicly
     networking.firewall.interfaces.tailscale0 = {
       allowedTCPPorts = [
         53

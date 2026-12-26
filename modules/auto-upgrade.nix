@@ -19,7 +19,6 @@ in
   };
 
   config = mkIf cfg.enable {
-    # flake.lock is bumped daily by .github/workflows/update-flake-lock.yml
     system.autoUpgrade = {
       enable = true;
       flake = "${cfg.flake}#${config.networking.hostName}";
@@ -28,13 +27,11 @@ in
       persistent = true;
       allowReboot = false;
       flags = [ "-L" ];
+      runGarbageCollection = true;
     };
 
-    nix.gc = {
-      automatic = true;
-      dates = "weekly";
-      options = "--delete-older-than 14d";
-    };
-    nix.optimise.automatic = true;
+    nix.gc.options = "--delete-older-than 7d";
+
+    nix.settings.auto-optimise-store = true;
   };
 }

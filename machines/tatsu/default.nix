@@ -97,7 +97,6 @@
   };
 
   services = {
-    udev.packages = with pkgs; [ platformio-core.udev ];
     tailscale.enable = true;
     printing.enable = true;
     avahi = {
@@ -105,6 +104,11 @@
       nssmdns4 = true;
       openFirewall = true;
     };
+  };
+
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
   };
 
   nix.settings.experimental-features = [

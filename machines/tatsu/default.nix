@@ -10,7 +10,10 @@
     binfmt.emulatedSystems = [ "aarch64-linux" ]; # allow binary emulation for aarch64
 
     loader = {
-      systemd-boot.enable = true;
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 5;
+      };
       efi.canTouchEfiVariables = true;
     };
 

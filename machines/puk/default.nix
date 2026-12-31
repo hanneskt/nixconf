@@ -13,7 +13,10 @@
     supportedFilesystems = [ "bcachefs" ];
 
     loader = {
-      systemd-boot.enable = true;
+      systemd-boot = {
+        enable = true;
+        configurationLimit = 5;
+      };
       efi.canTouchEfiVariables = true;
     };
   };

@@ -25,7 +25,7 @@ in
       dates = "04:00";
       randomizedDelaySec = "45min";
       persistent = true;
-      allowReboot = false;
+      allowReboot = true;
       flags = [ "-L" ];
       runGarbageCollection = true;
     };
